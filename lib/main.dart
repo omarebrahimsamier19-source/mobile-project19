@@ -1,5 +1,8 @@
-import 'package:final_ieee/splash.dart';
+import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:final_ieee/data/app_state.dart';
+import 'package:final_ieee/theme/app_theme.dart';
+import 'package:final_ieee/screens/splash.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,9 +13,18 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: splash(),
+    return ValueListenableBuilder(
+      valueListenable: darkMode,
+      builder: (context, dark, _) => MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: lightTheme,
+        darkTheme: darkTheme,
+        themeMode: dark ? ThemeMode.dark : ThemeMode.light,
+        scrollBehavior: const MaterialScrollBehavior().copyWith(
+          dragDevices: {PointerDeviceKind.touch, PointerDeviceKind.mouse},
+        ),
+        home: const Splash(),
+      ),
     );
   }
 }

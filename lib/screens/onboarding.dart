@@ -1,7 +1,8 @@
 import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter/material.dart';
-import 'package:final_ieee/Login.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:final_ieee/theme/app_theme.dart';
+import 'package:final_ieee/screens/login.dart';
 
 class DataModel {
   String imageUrl;
@@ -52,7 +53,8 @@ class _OnboardingState extends State<Onboarding> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
+      body: SingleChildScrollView(
+        child: Column(
         children: [
 
           Padding(
@@ -60,7 +62,12 @@ class _OnboardingState extends State<Onboarding> {
             child: Align(
               alignment: Alignment.topLeft,
               child: TextButton(
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(builder: (context) => Login()),
+                  );
+                },
                 child: const Text(
                   "Skip",
                   style: TextStyle(
@@ -129,39 +136,31 @@ class _OnboardingState extends State<Onboarding> {
               width: double.infinity,
               height: 50,
               child: ElevatedButton(
-
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Color(0xff54408C),
+                  backgroundColor: AppColors.primary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
-
                 onPressed: () async {
-
                   if (currentindex == data.length - 1) {
 
                     final prefs = await SharedPreferences.getInstance();
                     await prefs.setBool('seenOnboarding', true);
 
+                    if (!context.mounted) return;
                     Navigator.pushReplacement(
                       context,
-                      MaterialPageRoute(
-                        builder: (context) => Login(),
-                      ),
+                      MaterialPageRoute(builder: (context) => Login()),
                     );
 
                   } else {
-
                     controller.nextPage(
                       duration: const Duration(milliseconds: 400),
                       curve: Curves.easeIn,
                     );
-
                   }
-
                 },
-
                 child: Text(
                   currentindex == data.length - 1
                       ? "Get Started"
@@ -171,13 +170,11 @@ class _OnboardingState extends State<Onboarding> {
                       fontWeight: FontWeight.bold,
                       color: Colors.white),
                 ),
-
               ),
             ),
           ),
-
         ],
-      ),
+      )),
     );
   }
 }
