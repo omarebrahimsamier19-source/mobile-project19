@@ -1,3 +1,4 @@
+import 'package:final_ieee/data/database.dart';
 import 'package:flutter/material.dart';
 import 'package:final_ieee/widgets/form_fields.dart';
 import 'package:final_ieee/theme/app_theme.dart';
@@ -14,6 +15,8 @@ class Login extends StatefulWidget {
 class _LoginState extends State<Login> {
   GlobalKey<FormState> key = GlobalKey();
   bool hidden = true;
+  final email = TextEditingController();
+  final password = TextEditingController();
 
   Widget socialButton(Widget icon, String text) {
     return MaterialButton(
@@ -57,11 +60,13 @@ class _LoginState extends State<Login> {
                 fieldLabel('Email'),
                 TextFormField(
                   validator: (value) => value!.isValidEmail() ? null : "Not valid",
+                  controller: email,
                   decoration: boxDecoration("Your email"),
                 ),
                 const SizedBox(height: 20),
                 fieldLabel('Password'),
                 TextFormField(
+                  controller: password,
                   obscureText: hidden,
                   validator: (value) => value!.length < 8 ? "Not valid" : null,
                   decoration: boxDecoration(
@@ -83,8 +88,16 @@ class _LoginState extends State<Login> {
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
                   minWidth: double.infinity,
                   height: 50,
-                  onPressed: () {
+                  onPressed: () async {
                     if (key.currentState!.validate()) {
+                      final ok = await loginUser(email.text, password.text);
+                      if (!context.mounted) return;
+                      if (!ok) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text("Wrong email or password")),
+                        );
+                        return;
+                      }
                       Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(builder: (context) => const Home()),

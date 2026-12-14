@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:final_ieee/data/database.dart';
+import 'package:final_ieee/screens/order_history.dart';
 import 'package:final_ieee/data/app_state.dart';
 import 'package:final_ieee/widgets/book_widgets.dart';
 import 'package:final_ieee/screens/login.dart';
@@ -35,14 +37,18 @@ class ProfilePage extends StatelessWidget {
               ),
               child: ListTile(
                 leading: Image.asset('assets/icons/image (3).png'),
-                title: const Text("John Doe", style: TextStyle(fontSize: 16, fontWeight: .bold)),
-                subtitle: const Text('(+1) 234 567 890', style: TextStyle(color: Colors.grey)),
+                title: Text(currentUserName, style: const TextStyle(fontSize: 16, fontWeight: .bold)),
+                subtitle: Text(currentUserEmail, style: const TextStyle(color: Colors.grey)),
                 trailing: TextButton(
-                  onPressed: () => Navigator.pushAndRemoveUntil(
-                    context,
-                    MaterialPageRoute(builder: (context) => const Login()),
-                    (route) => false,
-                  ),
+                  onPressed: () async {
+                    await logoutUser();
+                    if (!context.mounted) return;
+                    Navigator.pushAndRemoveUntil(
+                      context,
+                      MaterialPageRoute(builder: (context) => const Login()),
+                      (route) => false,
+                    );
+                  },
                   child: const Text("Logout", style: TextStyle(color: Colors.red)),
                 ),
               ),
@@ -68,7 +74,14 @@ class ProfilePage extends StatelessWidget {
                 MaterialPageRoute(builder: (context) => const FavoritesPage()),
               ),
             ),
-            profileItem('assets/icons/Group (4).png', 'Order History'),
+            profileItem(
+              'assets/icons/Group (4).png',
+              'Order History',
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const OrderHistoryPage()),
+              ),
+            ),
             profileItem('assets/icons/Group (5).png', 'Help Center'),
           ],
         ),

@@ -1,7 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:final_ieee/data/books.dart';
-final cart = ValueNotifier<Map<Map<String, String>, int>>(
-    {categoryBooks[5]: 2, categoryBooks[4]: 1});
+final cart = ValueNotifier<Map<Map<String, String>, int>>({});
 final darkMode = ValueNotifier<bool>(false);
 final favorites = ValueNotifier<Set<Map<String, String>>>({});
 

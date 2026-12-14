@@ -1,3 +1,4 @@
+import 'package:final_ieee/data/database.dart';
 import 'package:flutter/material.dart';
 import 'package:final_ieee/widgets/form_fields.dart';
 import 'package:final_ieee/theme/app_theme.dart';
@@ -11,6 +12,9 @@ class SignUp extends StatefulWidget {
 
 class _SignUpState extends State<SignUp> {
   GlobalKey<FormState> key = GlobalKey();
+  final name = TextEditingController();
+  final email = TextEditingController();
+  final password = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -32,12 +36,14 @@ class _SignUpState extends State<SignUp> {
                 fieldLabel('Name'),
                 TextFormField(
                   validator: (value) => value!.length < 3 ? "Not valid" : null,
+                  controller: name,
                   decoration: boxDecoration("Your name"),
                 ),
                 const SizedBox(height: 20),
                 fieldLabel('Email'),
                 TextFormField(
                   validator: (value) => value!.isValidEmail() ? null : "Not valid",
+                  controller: email,
                   decoration: boxDecoration("Your email"),
                 ),
                 const SizedBox(height: 20),
@@ -45,12 +51,22 @@ class _SignUpState extends State<SignUp> {
                 TextFormField(
                   obscureText: true,
                   validator: (value) => value!.length < 8 ? "Not valid" : null,
+                  controller: password,
                   decoration: boxDecoration("Your password"),
                 ),
                 const SizedBox(height: 30),
                 MaterialButton(
-                  onPressed: () {
-                    if (key.currentState!.validate()) Navigator.pop(context);
+                  onPressed: () async {
+                    if (!key.currentState!.validate()) return;
+                    final ok = await registerUser(name.text, email.text, password.text);
+                    if (!context.mounted) return;
+                    if (ok) {
+                      Navigator.pop(context);
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text("Email already registered")),
+                      );
+                    }
                   },
                   minWidth: double.infinity,
                   height: 50,

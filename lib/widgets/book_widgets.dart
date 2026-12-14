@@ -32,7 +32,10 @@ class FavoritesPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Your Favorites"), centerTitle: true),
+      appBar: AppBar(
+        title: const Text("Your Favorites", style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold)),
+        centerTitle: true,
+      ),
       body: ValueListenableBuilder(
         valueListenable: favorites,
         builder: (context, saved, _) => saved.isEmpty
@@ -42,8 +45,11 @@ class FavoritesPage extends StatelessWidget {
                   for (final book in saved)
                     ListTile(
                       leading: Image.asset(book["image"]!, width: 45),
-                      title: Text(book["title"]!),
-                      subtitle: Text(book["price"]!),
+                      title: Text(book["title"]!,
+                          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                      subtitle: Text(book["price"]!,
+                          style: const TextStyle(
+                              color: AppColors.primary, fontWeight: FontWeight.bold)),
                       trailing: FavoriteButton(book: book),
                       onTap: () => showBookDetails(context, book),
                     ),
