@@ -19,6 +19,7 @@ class MyApp extends StatelessWidget {
     return ValueListenableBuilder(
       valueListenable: darkMode,
       builder: (context, dark, _) => MaterialApp(
+        title: 'Bazar',
         debugShowCheckedModeBanner: false,
         theme: lightTheme,
         darkTheme: darkTheme,
